@@ -1,55 +1,58 @@
-# When Context Looks Like Coupling in Symptom Network Comparisons
+<h1 align="center">When Context Looks Like Coupling</h1>
+<p align="center"><em>A Slow&ndash;Fast Framework for Psychological Dynamics</em></p>
 
-Analysis package for revised_manuscript_v5, submitted to Psychological Methods on 23 October 2026. It contains the simulation code, aggregate empirical results, simulated trajectories, and figure sources used in the revised manuscript. Simulation 5 was executed in full for this revision. AUDIT.txt distinguishes those new runs from the earlier empirical and simulation checks. The files document the analyses used in the submitted manuscript.
+<p align="center">
+  <img src="https://img.shields.io/badge/language-R-276DC3?logo=r&logoColor=white" alt="Language: R">
+  <img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0">
+  <img src="https://img.shields.io/badge/status-in%20revision-yellow" alt="Status: in revision">
+</p>
 
-## Start here
+<p align="center">
+  <img src="figs/slow-fast-model-illustration_v4.png" width="650" alt="Slow-fast model schematic. A fast binary symptom network is coupled to a slower context process, with feedback from symptoms back to context.">
+</p>
 
-Run commands from this directory in separate, fresh R sessions. The checked environment used R 4.4.2. Exact installed package versions are in session-info.txt. Install the packages loaded at the top of each script from CRAN before running it. The code does not install packages automatically.
+This repository has the code, cached results and figures for the paper "When Context Looks Like Coupling". The paper is under revision at PNAS Nexus. The manuscript is written in Overleaf and is not part of this repository.
 
-The five simulations concern a nine-symptom system. The separate NCT check uses twelve symptoms. Files for older exploratory analyses may remain under R/revision_2026 and res/revision_2026, but only the analyses in the map below contribute to this manuscript. In particular, the observation-window analysis and its figures are not part of the submitted supplement.
+The model has two layers. The fast layer is a network of nine binary symptoms. Each symptom has a threshold (`tau`), couplings with other symptoms (`omega`) and a sensitivity to context (`gamma`). The slow layer is a context process `P` that drifts back to a baseline and can be shocked. Symptoms can also feed back into context.
 
-## Figures and their sources
+## What is used in the paper
 
-Paths in the third column are relative to R/revision_2026 unless stated otherwise. Figure filenames preserve their original names, so their embedded numbers do not always equal the manuscript figure numbers.
+Everything for the current paper is in `R/revision_2026/`, `res/revision_2026/` and `figs/revision_2026/`. The two exceptions are the model schematic in `figs/` and the NCT check in `R/scripts/08_(supp)NCT_analysis.R`.
 
-| Document figure | Figure file | Analysis and plotting source |
+The other folders (`R/scripts/`, `R/utils/`, `res/main/`, `res/tuned/`, `res/hysteresis/`, `res/network_check/`, `img/` and `quarto-docs/`) come from an earlier Curie–Weiss version of the model. They are kept for the record and are not used in the paper.
+
+| Analysis | Simulation script | Figure script |
 |---|---|---|
-| Main 1 | figs/slow-fast-model-illustration_v4.png | Schematic copied from the current Overleaf project |
-| Main 2 | figs/revision_2026/Figure2_context_baseline.pdf | 01_sim_context_baseline.R, then figures/fig2_context_baseline.R |
-| Main 3 | figs/revision_2026/Figure3_perturbation_recovery.pdf | 02_sim_stress_recovery.R, then figures/fig3_perturbation_recovery.R |
-| Main 4 | figs/revision_2026/Figure3_regimes.pdf | 03c_sim_feedback_shock_grid_extended.R and 05_supp_regime_history_dependence.R, then figures/fig3_regimes.R |
-| Main 5 | figs/revision_2026/Figure4_network_trio.pdf and Figure4_metric_strip.pdf | 04_sim_network_estimation.R and 04b_sim_network_estimation_replicated.R, then figures/fig4_network_trio.R and figures/fig4_metric_strip.R |
-| Supplement S5 | figs/revision_2026/Figure_sim5_recovery.pdf | 07_sim_context_measurement.R, then figures/fig5_context_measurement.R |
-| Main 6 | figs/revision_2026/Figure_helius_mechanisms.pdf | empirical/02_fit_context_models.R and empirical/03_sim_mechanisms.R, then figures/fig_helius_mechanisms.R |
-| Supplement S8 | figs/revision_2026/Figure_helius_discriminating.pdf | empirical/04_discriminating_tests.R, then figures/fig_helius_discriminating.R |
-| Supplement S1 | figs/revision_2026/fig_sim1_burnin_trace.pdf | 01_sim_context_baseline.R |
-| Supplement S2 | figs/revision_2026/fig_sim2_coupling_sensitivity.pdf | 02b_sim_stress_recovery_coupling_sensitivity.R, then 02c_sim2_coupling_sensitivity_figure.R |
-| Supplement S3 | figs/nct_structure_weighted.pdf and nct_strength_weighted.pdf | R/scripts/08_(supp)NCT_analysis.R |
-| Supplement S4 | figs/nct_edge_fp_weighted.pdf | R/scripts/08_(supp)NCT_analysis.R |
-| Supplement S6 | figs/revision_2026/Figure_sim5_signed.pdf | 07_sim_context_measurement.R, then figures/fig5_context_measurement.R |
-| Supplement S7 | figs/revision_2026/Figure_sim5_changed.pdf | 07_sim_context_measurement.R, then figures/fig5_context_measurement.R |
+| Parameters | `00_parameters_uncentered01.R` | |
+| Simulation 1. Context shifts symptom activation | `01_sim_context_baseline.R` | `figures/fig2_context_baseline.R` |
+| Simulation 2. Shock and recovery | `02_sim_stress_recovery.R` | `figures/fig3_perturbation_recovery.R` |
+| Simulation 2 coupling check (supplement) | `02b_sim_stress_recovery_coupling_sensitivity.R` | `02c_sim2_coupling_sensitivity_figure.R` |
+| Simulation 3. Feedback slows recovery | `03_sim_feedback.R`, `03c_sim_feedback_shock_grid_extended.R`, `05_supp_regime_history_dependence.R` | `figures/fig3_regimes.R` |
+| Simulation 4. Network estimation with omitted context | `04_sim_network_estimation.R`, `04b_sim_network_estimation_replicated.R` | `figures/fig4_network_trio.R`, `figures/fig4_metric_strip.R` |
+| Simulation 5. Measuring context (supplement) | `07_sim_context_measurement.R` | `figures/fig5_context_measurement.R` |
+| HELIUS application | `empirical/01_data.R` to `empirical/04_discriminating_tests.R` | `figures/fig_helius_mechanisms.R`, `figures/fig_helius_discriminating.R` |
+| NCT check (supplement) | `R/scripts/08_(supp)NCT_analysis.R` | same script |
 
-The main Simulation 3 feedback-on versus feedback-off numerical comparison additionally uses 03_sim_feedback.R and res/revision_2026/sim3. The history check uses steps 1250 through 1500, saved every five steps. Simulation 4's network diagrams show the single-run example, whereas its numerical summaries and metric panels use 30 independent replicates.
+All paths in the table are relative to `R/revision_2026/` unless they start with `R/scripts/`. Figure files keep their original names, so the numbers in the file names do not always match the figure numbers in the paper. `figure_manifest.csv` lists every figure file with its SHA-256 hash.
 
-## Simulation reproduction
+`03b_sim_feedback_grid_supplement.R` and `06_supp_window_check_revised.R` are earlier checks. They are not part of the current paper.
 
-For example, regenerate Simulation 1 and its main figure with
+## Running the code
+
+Run each script from the repository root in a fresh R session. For example
 
 ```sh
 Rscript R/revision_2026/01_sim_context_baseline.R
 Rscript R/revision_2026/figures/fig2_context_baseline.R
 ```
 
-The Simulation 1 script now explicitly selects Mersenne-Twister, Inversion and Rejection before setting seed 2026. A fresh run reproduces the manuscript means and the supplementary burn-in table. Its corrected cache is included. Run the other simulation and plotting scripts listed above in fresh Rscript processes. Keep the worker settings fixed when reproducing simulations that distribute random-number streams across workers. Their computational demands differ substantially. The NCT simulation performs 100 replicates for each of 27 conditions with 250 permutations per test. These are the settings reported in the supplement, not a high-precision calibration study.
+The results were produced with R 4.4.2. Package versions are in `session-info.txt` and `package-versions.tsv`. Install the packages loaded at the top of each script before running it. Several scripts use `parallel::mclapply`, which needs macOS or Linux. Keep the number of workers fixed when you reproduce a parallel simulation, because the random streams depend on it.
 
-## Supplementary recovery study
+The shared fast-layer update and the network estimator are in `utils_uncentered01_model.R`. The fast layer updates symptoms one at a time in random order. Each update uses the current states of the other symptoms.
 
-Simulation 5 has six generating scenarios, two sample sizes, and 500 repetitions
-per combination, giving 6,000 two-group datasets. Five analysis methods are
-applied to each dataset. They omit context or include a measure with within-group
-reliability 0.2, 0.5, 0.8, or 1. All 36 group coupling differences remain free.
-The primary target is recovery of these structural differences. The study uses
-ordinary nodewise regression and does not introduce a new estimator.
+Simulation 4 fits each network to 10,000 simulated people. The network diagrams in the paper show one run. The numbers and metric panels use 30 replicates from `04b`.
+
+Simulation 5 has six scenarios, two sample sizes and 500 repetitions per combination. This gives 6,000 two-group datasets, and five methods are fitted to each. It needs Rcpp and lpSolve. RcppArmadillo and a C++ compiler make it faster. Without them it falls back to plain R.
 
 ```sh
 Rscript R/revision_2026/07_sim_context_measurement.R 500 4
@@ -57,49 +60,13 @@ Rscript R/revision_2026/figures/fig5_context_measurement.R
 Rscript validation/check_sim5_independent.R
 ```
 
-The simulation requires Rcpp and lpSolve. RcppArmadillo and a working C++
-toolchain enable the faster backend. A local check on 23 October encountered
-a missing emutls_w linker library. The documented R fallback completed the test. If compilation fails, the script uses
-standard R. A third argument `R` explicitly selects that backend. It was checked
-against the compiled implementation on 24 datasets. Use one worker on Windows for Simulation 5. Several earlier simulation scripts
-use fork-based parallel execution and require macOS or Linux as written.
-For a small execution check, use `2 1 R`. Runs with fewer than 500 repetitions
-write to sim5_pilot and do not overwrite the paper's results. The plotting
-script expects the full 30,000 method comparison rows.
+Use `2 1 R` as arguments for a quick test. Runs with fewer than 500 repetitions write to `res/revision_2026/sim5_pilot` and leave the paper's results alone. Use one worker on Windows. The design of Simulation 5 was written down before it was run, in `R/revision_2026/sim5_design.txt`. This is not a public preregistration.
 
-The design record in R/revision_2026/sim5_design.txt was written before
-execution. It is not a public preregistration. Its numerical amendment explains
-why the initial convergence check was supplemented with separation checks.
-The scenario grid and seeds did not change. Separation affected 78 of 3,000
-datasets with 500 participants per group and none with 2,000 per group. All five
-methods failed on the same datasets. Summaries therefore use common successful
-datasets, and their denominators are explicit. No failed estimate is replaced
-by zero.
+## HELIUS data
 
-The new study draws independent profiles from the exact conditional equilibrium
-distribution. It does not simulate temporal feedback. It varies context and
-couplings in one nine-symptom topology with linear effects, exogenous context,
-and independent measurement error. Its groups are defined by generating
-distributions, rather than by splitting a measured score as in HELIUS.
+The HELIUS participant data are not included and cannot be shared here. Access goes through the HELIUS data access procedure. The repository only has aggregate results, such as fitted parameters and their covariance matrices, and simulated summaries.
 
-res/revision_2026/sim5 contains all replicate metrics, all edge estimates,
-edge-specific and paired summaries, failure counts, seed information, package
-versions, and numerical validation records. The primary reported error is the
-mean of the replicate RMSE values across 36 coupling differences. It is not the
-root of a pooled mean squared error. Error bars show Monte Carlo uncertainty
-across valid replicates.
-
-Independent checks compare state probabilities with their logistic
-conditionals, compare the optimized fitter with standard R glm, replay one
-successful dataset from every scenario and sample size using R enumeration,
-and verify the contextual-mixture identity in Supplement S3. The plotting
-script also reconstructs the primary metrics from the saved edge estimates.
-
-## HELIUS data and empirical reproduction
-
-Restricted participant data are not included. Public empirical files contain aggregate estimates, covariance matrices of fitted parameters, or simulated summary statistics. The saved fits.rds was inspected and contains fitted parameter objects rather than individual records.
-
-The exact preprocessing scripts and the aggregate inputs from the earlier perspective analysis are bundled under inputs/perspective. An authorized analyst may place helius.sav in inputs/perspective/data, or set SLOWFAST_PERSPECTIVE_DIR to a local perspective project containing its R scripts, data/helius.sav, and results/network_invariance_exact. The raw-data directory is excluded by .gitignore. Access to HELIUS data remains subject to the cohort's data-access requirements.
+With access, put `helius.sav` in `inputs/perspective/data/`. That folder is ignored by git. You can also set `SLOWFAST_PERSPECTIVE_DIR` to a local copy of the perspective project. Then run
 
 ```sh
 Rscript R/revision_2026/empirical/02_fit_context_models.R
@@ -109,18 +76,14 @@ Rscript R/revision_2026/figures/fig_helius_mechanisms.R
 Rscript R/revision_2026/figures/fig_helius_discriminating.R
 ```
 
-Step 1 fits nine models both without and with demographic covariates and uses five common cross-validation folds. The unadjusted sample has 23,283 participants. One participant lacks ethnicity, leaving 23,282 for adjusted fits. All 18 saved likelihoods were recomputed against the local HELIUS data during the audit and matched to numerical precision. The empirical cross-validation and earlier Monte Carlo analyses were checked against their cached outputs and scripts, but were not rerun in full during the earlier audit. The new Simulation 5 was run in full.
+Without access, set `SLOWFAST_DATA_MODE=synthetic`. This runs the pipeline on artificial data built from the aggregate inputs. It only checks that the code runs. It does not reproduce the HELIUS results.
 
-Step 2 uses the models with linear activation shifts for its context and context-plus-coupling mechanisms. The model with nonlinear activation and continuous coupling moderation is a separate fit comparison in Step 1. It must not be substituted when interpreting the Step 2 figures or the reported linear-model edge effects.
+The HELIUS data are cross-sectional. The empirical models describe how symptoms co-occur across people. They do not estimate recovery over time or feedback from symptoms to context.
 
-The age and ethnicity checks use the same participants with additional groupings. They are not independent or out-of-sample validation. Their result file is named b_additional_groupings.csv in this package. The LR_J_or_noncentrality column contains observed LR values for observed rows and population contrasts for model rows. Add 36 to the latter only when using the approximate mean finite-sample LR described in the manuscript. The plotted intervals come from replicated samples and require no such correction.
+## Checks
 
-Set SLOWFAST_DATA_MODE=synthetic to exercise the empirical pipeline without restricted data. This mode uses the bundled aggregate inputs. It produces artificial data and must not be interpreted as a replication of the HELIUS findings. Run-size variables are documented at the top of the scripts.
+`AUDIT.txt` records corrections and what was and was not rerun at each check. `validation/` has the numerical checks.
 
-## Scope of the findings
+## License
 
-The empirical models evaluate the conditional cross-sectional distribution of symptoms. They do not estimate temporal recovery or symptom-to-context feedback. The age and ethnicity comparisons and the failures to reproduce some observed statistics are part of the reported results. NCT rejection under unequal thresholds also involves a departure from exchangeability, as discussed in Supplement S2.
-
-## Verification and license
-
-AUDIT.txt records corrections and verification limits. figure_manifest.csv maps manuscript assets and records SHA-256 hashes. validation/ contains numerical checks and the reference audit. LICENSE contains the original GPL-3.0 license.
+GPL-3.0. See `LICENSE`.
