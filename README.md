@@ -30,7 +30,7 @@ The other folders (`R/scripts/`, `R/utils/`, `res/main/`, `res/tuned/`, `res/hys
 | Simulation 3. Feedback slows recovery | `03_sim_feedback.R`, `03c_sim_feedback_shock_grid_extended.R`, `05_supp_regime_history_dependence.R` | `figures/fig3_regimes.R` |
 | Simulation 4. Network estimation with omitted context | `04_sim_network_estimation.R`, `04b_sim_network_estimation_replicated.R` | `figures/fig4_network_trio.R`, `figures/fig4_metric_strip.R` |
 | Simulation 5. Measuring context (supplement) | `07_sim_context_measurement.R` | `figures/fig5_context_measurement.R` |
-| Simulation 6. Lagged networks with persistent context (in progress) | `08_sim_lagged_context.R` | not yet written |
+| Simulation 6. Lagged networks with persistent context (in progress) | `08_sim_lagged_context.R` | `figures/fig6_lagged_context.R` |
 | HELIUS application | `empirical/01_data.R` to `empirical/04_discriminating_tests.R` | `figures/fig_helius_mechanisms.R`, `figures/fig_helius_discriminating.R` |
 | NCT check (supplement) | `R/scripts/08_(supp)NCT_analysis.R` | same script |
 
