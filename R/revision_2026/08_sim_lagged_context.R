@@ -116,9 +116,9 @@ fit_node <- function(d, j, est) {
 run_one <- function(c_row, r) {
   set.seed(6000L * c_row$cond + r)
   d <- simulate_panel(c_row$sigma_b, c_row$sigma_w, c_row$rho)
-  out <- lapply(estimators, function(est) {
-    bind_rows(lapply(seq_len(N), function(j) fit_node(d, j, est))) |>
-      mutate(estimator = est)
+  out <- lapply(estimators, function(e) {
+    bind_rows(lapply(seq_len(N), function(j) fit_node(d, j, e))) |>
+      mutate(estimator = e)
   })
   bind_rows(out) |>
     mutate(cond = c_row$cond, rep = r,
