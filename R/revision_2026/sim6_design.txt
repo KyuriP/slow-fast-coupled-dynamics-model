@@ -95,3 +95,13 @@ fixed at -0.6, 0 or 0.6, the lagged symptom process has a second eigenvalue
 of at most 0.19 for phi = 0 and 0.41 for phi = 1. After the 50-step burn-in
 the worst-case total variation from equilibrium is below 1e-14. Context starts
 from its stationary distribution. Nothing in the design changed.
+
+12 December 2026. Two checks were added after the final runs. The burn-in
+check now also gives a bound that holds for any context path. With two copies
+of the process that share the context path and the random draws, the expected
+number of disagreeing symptoms shrinks by at least lambda = max column sum of
+|B| / 4 per occasion. lambda is 0.3125 for phi = 0 and 0.5625 for phi = 1, so
+after 50 occasions the distance from equilibrium is at most 5.0e-25 and 2.9e-12.
+The summary tables were recomputed from the saved estimates with rates taken
+per replicate, so that Monte Carlo SEs use the replicate as the unit
+(08b_summarise_sim6.R). The simulations were not rerun and no estimate changed.

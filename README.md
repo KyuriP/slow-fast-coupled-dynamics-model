@@ -17,9 +17,9 @@ The model has two layers. The fast layer is a network of nine binary symptoms. E
 
 ## What is used in the paper
 
-Everything for the current paper is in `R/revision_2026/`, `res/revision_2026/` and `figs/revision_2026/`. The two exceptions are the model schematic in `figs/` and the NCT check in `R/scripts/08_(supp)NCT_analysis.R`.
+Everything for the current paper is in `R/revision_2026/`, `res/revision_2026/` and `figs/revision_2026/`. The two exceptions are the model schematic and the NCT figures, which are in `figs/`, and the NCT results in `res/NCT_analysis/`.
 
-The other folders (`R/scripts/`, `R/utils/`, `res/main/`, `res/tuned/`, `res/hysteresis/`, `res/network_check/`, `img/` and `quarto-docs/`) come from an earlier Curie–Weiss version of the model. They are kept for the record and are not used in the paper.
+`archive/` holds code, results and figures from an earlier Curie–Weiss version of the model and two exploratory checks from the revision. They are kept for the record and are not used in the paper.
 
 | Analysis | Simulation script | Figure script |
 |---|---|---|
@@ -32,11 +32,9 @@ The other folders (`R/scripts/`, `R/utils/`, `res/main/`, `res/tuned/`, `res/hys
 | Simulation 5. Measuring context (supplement) | `07_sim_context_measurement.R` | `figures/fig5_context_measurement.R` |
 | Simulation 6. Lagged networks with persistent context | `08_sim_lagged_context.R` | `figures/fig6_lagged_context.R` |
 | HELIUS application | `empirical/01_data.R` to `empirical/04_discriminating_tests.R` | `figures/fig_helius_mechanisms.R`, `figures/fig_helius_discriminating.R` |
-| NCT check (supplement) | `R/scripts/08_(supp)NCT_analysis.R` | same script |
+| NCT check (supplement) | `09_supp_nct_analysis.R` | same script |
 
-All paths in the table are relative to `R/revision_2026/` unless they start with `R/scripts/`. Figure files keep their original names, so the numbers in the file names do not always match the figure numbers in the paper.
-
-`03b_sim_feedback_grid_supplement.R` and `06_supp_window_check_revised.R` are earlier checks. They are not part of the current paper.
+All paths in the table are relative to `R/revision_2026/`. Figure files keep their original names, so the numbers in the file names do not always match the figure numbers in the paper.
 
 ## Running the code
 
@@ -77,7 +75,7 @@ Rscript R/revision_2026/figures/fig6_lagged_context.R res/revision_2026/sim6_phi
 Rscript validation/check_sim6_burnin.R
 ```
 
-The arguments of the simulation script are the number of replicates, the number of workers and the true own lag. Simulation 6 only needs dplyr and base R. The figure script also needs ggplot2 and patchwork.
+The arguments of the simulation script are the number of replicates, the number of workers and the true own lag. The summary tables are written by `08b_summarise_sim6.R`, which the simulation script calls at the end. It can also be run alone on saved results. Simulation 6 only needs dplyr and base R. The figure script also needs ggplot2 and patchwork.
 
 ## HELIUS data
 

@@ -172,7 +172,7 @@ print(summary_tbl |> filter(time_since_shock >= post_shock_steps - 50) |>
 cat("\nCompare end-of-window activation with the pre-shock baseline.\n")
 cat("This analysis examines delayed recovery, not bistability or hysteresis.\n")
 cat("Feedback strength is fixed at b = 0.5, selected in\n")
-cat("03b_sim_feedback_grid_supplement.R. It is not recalibrated here.\n")
+cat("archive/R_revision_2026_exploratory/03b_sim_feedback_grid_supplement.R. It is not recalibrated here.\n")
 
 # ------------------------------------------------------------------------
 # Figure: P_t / m_t trajectories, b=off vs b=on (0.5) overlaid -- MAIN FIGURE
