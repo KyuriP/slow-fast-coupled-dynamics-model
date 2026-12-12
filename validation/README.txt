@@ -1,3 +1,5 @@
-Run Rscript validation/check_cached_results.R from the package root to verify cached numerical summaries and R syntax.
-Run Rscript validation/check_empirical_likelihoods.R only with authorized HELIUS data configured as described in README.md. The distributed verification CSV is the recorded audit result, not participant data.
-reference_audit.json records the 45 cited references checked against Crossref metadata and publisher records. It is a metadata audit, not an assessment of whether every cited claim is supported.
+Numerical checks for the paper. Run them from the repository root.
+
+check_sim5_independent.R checks Simulation 5 against an independent implementation.
+check_lazy_update.R shows that letting symptoms keep their state with some probability does not change the stationary distribution of the fast layer (SI S1).
+check_sim6_burnin.R checks that the burn-in of Simulation 6 is long enough (SI S7).

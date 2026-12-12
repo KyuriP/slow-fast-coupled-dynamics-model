@@ -34,7 +34,7 @@ The other folders (`R/scripts/`, `R/utils/`, `res/main/`, `res/tuned/`, `res/hys
 | HELIUS application | `empirical/01_data.R` to `empirical/04_discriminating_tests.R` | `figures/fig_helius_mechanisms.R`, `figures/fig_helius_discriminating.R` |
 | NCT check (supplement) | `R/scripts/08_(supp)NCT_analysis.R` | same script |
 
-All paths in the table are relative to `R/revision_2026/` unless they start with `R/scripts/`. Figure files keep their original names, so the numbers in the file names do not always match the figure numbers in the paper. `figure_manifest.csv` lists every figure file with its SHA-256 hash.
+All paths in the table are relative to `R/revision_2026/` unless they start with `R/scripts/`. Figure files keep their original names, so the numbers in the file names do not always match the figure numbers in the paper.
 
 `03b_sim_feedback_grid_supplement.R` and `06_supp_window_check_revised.R` are earlier checks. They are not part of the current paper.
 
@@ -47,7 +47,7 @@ Rscript R/revision_2026/01_sim_context_baseline.R
 Rscript R/revision_2026/figures/fig2_context_baseline.R
 ```
 
-The results were produced with R 4.4.2. Package versions are in `session-info.txt` and `package-versions.tsv`. Install the packages loaded at the top of each script before running it. Several scripts use `parallel::mclapply`, which needs macOS or Linux. Keep the number of workers fixed when you reproduce a parallel simulation, because the random streams depend on it.
+The results were produced with R 4.4.2. Package versions are in `session-info.txt`. Install the packages loaded at the top of each script before running it. Several scripts use `parallel::mclapply`, which needs macOS or Linux. Keep the number of workers fixed when you reproduce a parallel simulation, because the random streams depend on it.
 
 The shared fast-layer update and the network estimator are in `utils_uncentered01_model.R`. The fast layer updates symptoms one at a time in random order. Each update uses the current states of the other symptoms.
 
@@ -99,7 +99,7 @@ The HELIUS data are cross-sectional. The empirical models describe how symptoms 
 
 ## Checks
 
-`AUDIT.txt` records corrections and what was and was not rerun at each check. `validation/` has the numerical checks.
+`validation/` has the numerical checks cited in the SI. `validation/README.txt` says what each one does.
 
 ## License
 
