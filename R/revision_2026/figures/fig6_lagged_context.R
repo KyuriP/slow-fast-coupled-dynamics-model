@@ -62,7 +62,7 @@ pA <- ggplot(fp, aes(cond, mean, colour = estimator)) +
   geom_hline(yintercept = 0.05, linetype = "dashed", colour = "grey55", linewidth = 0.45) +
   geom_pointrange(aes(ymin = mean - 2 * mcse, ymax = mean + 2 * mcse),
                   position = dodge, size = 0.3, linewidth = 0.5) +
-  scale_colour_manual(values = pal_est, labels = est_labels, name = NULL) +
+  scale_colour_manual(values = pal_est, labels = est_labels, limits = names(est_labels), name = NULL, drop = FALSE) +
   scale_x_discrete(labels = cond_labels) +
   scale_y_continuous(labels = scales::percent_format(accuracy = 1),
                      limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
@@ -70,7 +70,7 @@ pA <- ggplot(fp, aes(cond, mean, colour = estimator)) +
        x = "Context", y = "Rate") +
   theme_pub(base_size = 10)
 
-# Panel B. Own lag. E1 does not estimate it.
+# Panel B. Own lag. E1 does not estimate it, but stays in the shared legend.
 own <- raw |>
   filter(edge_type == "own_lag") |>
   group_by(cond, estimator, rep) |>
@@ -84,7 +84,7 @@ pB <- ggplot(own, aes(cond, mean, colour = estimator)) +
   geom_hline(yintercept = phi, linetype = "dashed", colour = "grey55", linewidth = 0.45) +
   geom_pointrange(aes(ymin = mean - 2 * mcse, ymax = mean + 2 * mcse),
                   position = dodge, size = 0.3, linewidth = 0.5) +
-  scale_colour_manual(values = pal_est, labels = est_labels, name = NULL, drop = FALSE) +
+  scale_colour_manual(values = pal_est, labels = est_labels, limits = names(est_labels), name = NULL, drop = FALSE) +
   scale_x_discrete(labels = cond_labels) +
   labs(title = panel_title("B", "Estimated own lag"),
        x = "Context", y = "Mean estimate") +

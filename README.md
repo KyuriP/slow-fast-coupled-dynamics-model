@@ -30,7 +30,7 @@ The other folders (`R/scripts/`, `R/utils/`, `res/main/`, `res/tuned/`, `res/hys
 | Simulation 3. Feedback slows recovery | `03_sim_feedback.R`, `03c_sim_feedback_shock_grid_extended.R`, `05_supp_regime_history_dependence.R` | `figures/fig3_regimes.R` |
 | Simulation 4. Network estimation with omitted context | `04_sim_network_estimation.R`, `04b_sim_network_estimation_replicated.R` | `figures/fig4_network_trio.R`, `figures/fig4_metric_strip.R` |
 | Simulation 5. Measuring context (supplement) | `07_sim_context_measurement.R` | `figures/fig5_context_measurement.R` |
-| Simulation 6. Lagged networks with persistent context (in progress) | `08_sim_lagged_context.R` | `figures/fig6_lagged_context.R` |
+| Simulation 6. Lagged networks with persistent context | `08_sim_lagged_context.R` | `figures/fig6_lagged_context.R` |
 | HELIUS application | `empirical/01_data.R` to `empirical/04_discriminating_tests.R` | `figures/fig_helius_mechanisms.R`, `figures/fig_helius_discriminating.R` |
 | NCT check (supplement) | `R/scripts/08_(supp)NCT_analysis.R` | same script |
 
@@ -63,18 +63,21 @@ Rscript validation/check_sim5_independent.R
 
 Use `2 1 R` as arguments for a quick test. Runs with fewer than 500 repetitions write to `res/revision_2026/sim5_pilot` and leave the paper's results alone. Use one worker on Windows. The design of Simulation 5 was written down before it was run, in `R/revision_2026/sim5_design.txt`. This is not a public preregistration.
 
-## Simulation 6 (in progress)
+## Simulation 6
 
-Simulation 6 was added for the PNAS Nexus revision. It asks whether a persistent context that is not measured can create false lagged links between symptoms. It also asks whether adjusting for earlier symptom levels or for person means removes them. The design is in `R/revision_2026/sim6_design.txt`. It was written before the first run.
+Simulation 6 was added for the PNAS Nexus revision. It asks whether a persistent context that is not measured can create false lagged links between symptoms. It also asks whether adjusting for earlier symptom levels or for person means removes them. It uses a lagged version of the fast layer, in which all symptoms are updated together from the previous occasion. This is a methodological experiment and not a simulation of the paper's own fast layer. The design is in `R/revision_2026/sim6_design.txt`. It was written before the first run.
 
-So far only a pilot has been run, with 20 replicates per condition. Its results are in `res/revision_2026/sim6_pilot`. They are preliminary and were used to set the size of the final run. They are not the results reported in the paper. The final run uses 200 replicates per condition, once with no true own lag and once with an own lag of 1.
+The final runs use 200 replicates per condition, once with no true own lag (`res/revision_2026/sim6`) and once with an own lag of 1 (`res/revision_2026/sim6_phi1`). The pilot with 20 replicates is kept in `res/revision_2026/sim6_pilot`. It was only used to set the size of the final run.
 
 ```sh
 Rscript R/revision_2026/08_sim_lagged_context.R 200 8 0
 Rscript R/revision_2026/08_sim_lagged_context.R 200 8 1
+Rscript R/revision_2026/figures/fig6_lagged_context.R res/revision_2026/sim6
+Rscript R/revision_2026/figures/fig6_lagged_context.R res/revision_2026/sim6_phi1
+Rscript validation/check_sim6_burnin.R
 ```
 
-The first argument is the number of replicates and the second is the number of workers. The third is the true own lag. Runs with fewer than 200 replicates write to `sim6_pilot`. The final runs write to `res/revision_2026/sim6` and `res/revision_2026/sim6_phi1`. Simulation 6 only needs dplyr and base R.
+The arguments of the simulation script are the number of replicates, the number of workers and the true own lag. Simulation 6 only needs dplyr and base R. The figure script also needs ggplot2 and patchwork.
 
 ## HELIUS data
 
