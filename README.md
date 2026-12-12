@@ -99,7 +99,7 @@ The HELIUS data are cross-sectional. The empirical models describe how symptoms 
 
 ## Checks
 
-`validation/` has the numerical checks cited in the SI. `validation/README.txt` says what each one does.
+`validation/` has numerical checks for Simulations 5 and 6 and for the self-persistence argument in SI S1. `validation/README.txt` says what each one does.
 
 ## License
 
