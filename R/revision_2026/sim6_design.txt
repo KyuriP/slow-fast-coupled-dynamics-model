@@ -89,3 +89,9 @@ All fits converged. E3 dropped at most 13 of 200 persons for a node.
 With about 1,000 zero-edge estimates per cell, the Monte Carlo SE of coverage
 is below 0.01. The final run uses 200 replicates per condition, for phi = 0
 and for phi = 1. Sample size, T and the conditions are unchanged.
+
+12 December 2026. Burn-in check, validation/check_sim6_burnin.R. With context
+fixed at -0.6, 0 or 0.6, the lagged symptom process has a second eigenvalue
+of at most 0.19 for phi = 0 and 0.41 for phi = 1. After the 50-step burn-in
+the worst-case total variation from equilibrium is below 1e-14. Context starts
+from its stationary distribution. Nothing in the design changed.
