@@ -2,6 +2,7 @@
 # computed exactly over all 512 states at fixed context values. The second
 # eigenvalue gives the speed of mixing. The worst-case total variation after
 # 50 steps is the distance from equilibrium at the end of the burn-in.
+# The last part gives a bound that holds for any context path.
 # Run from the repository root: Rscript validation/check_sim6_burnin.R
 
 source("R/revision_2026/00_parameters_uncentered01.R")
@@ -19,4 +20,19 @@ for (phi in c(0, 1)) for (P in c(-0.6, 0, 0.6)) {
   tv50 <- max(apply(K50, 1, function(r) 0.5 * sum(abs(r - pi))))
   cat(sprintf("phi = %d  P = %+.1f  second eigenvalue = %.3f  steps to 1e-3 ~ %d  worst TV after 50 steps = %.1e\n",
               phi, P, l2, ceiling(log(1e-3) / log(l2)), tv50))
+}
+
+# Bound that holds for any context path. Couple two copies of the lagged
+# process that share the context path and the uniform draws. Context then
+# cancels from the difference in linear predictors, and plogis changes by at
+# most 1/4 per unit, so a symptom disagrees at the next occasion with
+# probability at most sum_k |B_jk| / 4 over the symptoms k that disagree now.
+# The expected number of disagreeing symptoms shrinks by at least
+# lambda = max_k sum_j |B_jk| / 4 per occasion, so after 50 occasions the
+# total variation from equilibrium is at most N * lambda^50 from any start.
+for (phi in c(0, 1)) {
+  B <- omega; diag(B) <- phi
+  lambda <- max(colSums(abs(B))) / 4
+  cat(sprintf("phi = %d  contraction lambda = %.4f  bound after 50 occasions = %.1e\n",
+              phi, lambda, N * lambda^50))
 }

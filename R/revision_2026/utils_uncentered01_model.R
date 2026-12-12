@@ -28,7 +28,7 @@ active_fraction <- function(S) {
 
 # ------------------------------------------------------------------------
 # Nodewise logistic regression with averaged reciprocal coefficients.
-# Adapted from fit_edges() in R/scripts/13_network_full_check.R.
+# Adapted from fit_edges() in archive/R/scripts/13_network_full_check.R.
 # Pvec supplies the context covariate. NULL fits the unadjusted model.
 fit_edges <- function(S, Pvec = NULL) {
   N <- ncol(S)

@@ -152,16 +152,6 @@ raw <- bind_rows(res_list) |>
 # ------------------------------------------------------------------------
 # Summaries
 # ------------------------------------------------------------------------
-summary_tbl <- raw |>
-  group_by(cond, label, rho, estimator, edge_type) |>
-  summarise(bias = mean(error),
-            rmse = sqrt(mean(error^2)),
-            rate_sig = mean(sig),
-            coverage = mean(covered),
-            mcse_coverage = sqrt(coverage * (1 - coverage) / n()),
-            n_estimates = n(),
-            .groups = "drop")
-
 # Mean bias per replicate across zero edges is the cleanest confounding signal
 rep_tbl <- raw |>
   filter(edge_type == "zero") |>
@@ -180,7 +170,8 @@ saveRDS(list(raw = raw, conditions = conditions, B_true = B_true,
              settings = list(n_person = n_person, T_obs = T_obs, T_burn = T_burn,
                              n_reps = n_reps, phi = phi)),
         file.path(out_dir, "sim6_raw.rds"))
-write.csv(summary_tbl, file.path(out_dir, "sim6_summary.csv"), row.names = FALSE)
+source("R/revision_2026/08b_summarise_sim6.R")
+summarise_sim6(out_dir)
 write.csv(rep_tbl, file.path(out_dir, "sim6_zero_edges.csv"), row.names = FALSE)
 writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo.txt"))
 
