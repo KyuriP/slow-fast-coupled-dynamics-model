@@ -80,4 +80,12 @@ Seeds
 Seed for condition c and replicate r is 6000 * c + r.
 
 Amendments
-None yet.
+12 December 2026. A one-replicate smoke test found a labelling bug. The
+estimator name was overwritten by the coefficient column. It was fixed before
+the pilot. The model, conditions and estimators did not change.
+
+12 December 2026. The pilot ran 20 replicates per condition with phi = 0.
+All fits converged. E3 dropped at most 13 of 200 persons for a node.
+With about 1,000 zero-edge estimates per cell, the Monte Carlo SE of coverage
+is below 0.01. The final run uses 200 replicates per condition, for phi = 0
+and for phi = 1. Sample size, T and the conditions are unchanged.
