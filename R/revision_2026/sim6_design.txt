@@ -1,0 +1,83 @@
+Simulation 6 design record
+Written 12 December 2026, before any run of 08_sim_lagged_context.R.
+This is an internal record and not a public preregistration.
+
+Purpose
+Reviewer 2 (PNAS Nexus, comments 2 and 4) asks whether persistent unmeasured
+context can produce spurious lagged symptom associations, and whether
+adjusting for prior symptom levels or separating within- and between-person
+variation solves this. Simulation 6 answers this with repeated observations
+of the same people.
+
+Generating model
+Each person i is observed at occasions t = 1, ..., T after a burn-in.
+Symptoms are updated together from the previous occasion.
+
+  logit Pr(S_jt = 1) = tau_j + phi * S_j,t-1 + sum_k!=j omega_jk S_k,t-1 + gamma_j P_it
+
+tau, omega and gamma are the values in 00_parameters_uncentered01.R.
+omega is used here as the matrix of lagged couplings. It is the same in all
+people and all conditions. phi is the true own-lag. It is 0 in the main
+design, which matches the fast layer of the paper. phi = 1 is a planned
+sensitivity check.
+
+Context has a stable person level and an autocorrelated within-person part.
+
+  P_it = mu_i + rho * (P_i,t-1 - mu_i) + sigma_w * sqrt(1 - rho^2) * e_it
+  mu_i ~ N(0, sigma_b^2), e_it ~ N(0, 1)
+
+The within-person variance stays sigma_w^2 at every rho. Only persistence
+changes. P_i0 is drawn from the stationary distribution. Context does not
+respond to symptoms in this simulation.
+
+Conditions (sigma_b, sigma_w, rho)
+  C1 none                 0     0     -
+  C2 stable               0.35  0     -
+  C3 within, transient    0     0.35  0
+  C4 within, moderate     0     0.35  0.5
+  C5 within, persistent   0     0.35  0.8
+  C6 within, very slow    0     0.35  0.95
+  C7 stable + persistent  0.25  0.25  0.8
+A total SD of about 0.35 matches the context spread in Simulation 4,
+Uniform(-0.6, 0.6).
+
+Estimators
+Nodewise logistic regression of S_jt on symptoms at t-1. Edges are directed
+and are not symmetrized.
+  E1 cross-lags only        S_k,t-1 for k != j
+  E2 with own lag           all S_k,t-1
+  E3 person intercepts      E2 plus a fixed intercept per person
+  E4 stable context known   E2 plus mu_i
+  E5 context known          E2 plus P_it
+E3 is the within-person estimator. Persons whose outcome never varies are
+dropped from that node's fit and the number dropped is recorded.
+A context covariate with zero variance is left out. So E4 equals E2 when
+sigma_b = 0, and E5 equals E2 in C1 and E4 in C2.
+Omitting even an independent context attenuates logistic coefficients.
+Some shrinkage toward zero in C3 is therefore expected and is not confounding.
+
+Outcomes
+For off-diagonal edges with omega != 0, omega = 0, and for the own lag
+(true value phi), we report mean bias, RMSE, the rate of p < .05, and the
+coverage of 95% Wald intervals. Rates on zero edges are false positive rates.
+The own lag is reported separately because E1 does not estimate it.
+
+Size
+Pilot with n = 200 people, T = 50 occasions, burn-in 50, 20 replicates per
+condition. The number of replicates for the final run is set after the pilot
+from the Monte Carlo SE of coverage. Sample size, T and the conditions will
+not change after the pilot unless an error is found. Any change is recorded
+below as an amendment.
+
+Expected results, written before running
+C1 should recover omega with E2, E4 and E5. E3 should show some negative
+bias in the own lag from the person intercepts.
+C2 should bias E1 and E2. E3 and E4 should remove most of that bias.
+C3 to C6 should bias E1, E2 and E3 more as rho grows. E4 should not help
+there. E5 should recover omega in all conditions.
+
+Seeds
+Seed for condition c and replicate r is 6000 * c + r.
+
+Amendments
+None yet.
