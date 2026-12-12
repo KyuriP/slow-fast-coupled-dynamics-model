@@ -1,6 +1,7 @@
 # Check that letting symptoms keep their state with probability q leaves the
 # stationary distribution of the fast layer unchanged. Reported in SI S1.
 # All 512 states of the nine-symptom model are enumerated at P = 0.3.
+# A synchronous update is checked for contrast and does not keep it.
 # Run from the repository root: Rscript validation/check_lazy_update.R
 
 source("R/revision_2026/00_parameters_uncentered01.R")
@@ -39,3 +40,18 @@ for (q in c(0, 0.5, 0.9)) {
   cat(sprintf("q = %.1f  max error single update = %.1e, sweep = %.1e, second eigenvalue = %.4f\n",
               q, err_single, err_sweep, lambda2))
 }
+
+# For contrast, a synchronous update in which every symptom responds to the
+# states of the previous step. This is not the update used in the paper.
+sync_kernel <- matrix(0, 2^N, 2^N)
+for (a in seq_len(2^N)) {
+  s <- states[a, ]
+  p1 <- plogis(tau + as.vector(omega %*% s) + gamma * P)
+  sync_kernel[a, ] <- apply(states, 1, function(x) prod(ifelse(x == 1, p1, 1 - p1)))
+}
+ev <- eigen(t(sync_kernel))
+pi_sync <- Re(ev$vectors[, 1]); pi_sync <- pi_sync / sum(pi_sync)
+cat(sprintf("Synchronous update  max |pi_sync - target| = %.1e, total variation = %.3f\n",
+            max(abs(pi_sync - target)), 0.5 * sum(abs(pi_sync - target))))
+cat(sprintf("Mean active symptoms  target = %.3f, synchronous = %.3f\n",
+            sum(target * rowSums(states)), sum(pi_sync * rowSums(states))))
