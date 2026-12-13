@@ -1,5 +1,5 @@
 <h1 align="center">When Context Looks Like Coupling</h1>
-<p align="center"><em>A Slow&ndash;Fast Framework for Psychological Dynamics</em></p>
+<p align="center"><em> Modeling Multiscale Temporal Dynamics in Psychological Systems</em></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/language-R-276DC3?logo=r&logoColor=white" alt="Language: R">
