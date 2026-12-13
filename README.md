@@ -45,7 +45,7 @@ Rscript R/revision_2026/01_sim_context_baseline.R
 Rscript R/revision_2026/figures/fig2_context_baseline.R
 ```
 
-The results were produced with R 4.4.2. Package versions are in `session-info.txt`. Install the packages loaded at the top of each script before running it. Several scripts use `parallel::mclapply`, which needs macOS or Linux. Keep the number of workers fixed when you reproduce a parallel simulation, because the random streams depend on it.
+The results were produced with R 4.4.2. Package versions are in `package-versions.tsv`, and the R version and platform are in `session-info.txt`. Install the packages loaded at the top of each script before running it. Several scripts use `parallel::mclapply`, which needs macOS or Linux. Keep the number of workers fixed when you reproduce a parallel simulation, because the random streams depend on it. Simulation 6 sets a seed per replicate, so its results do not depend on the number of workers.
 
 The shared fast-layer update and the network estimator are in `utils_uncentered01_model.R`. The fast layer updates symptoms one at a time in random order. Each update uses the current states of the other symptoms.
 
@@ -63,7 +63,7 @@ Use `2 1 R` as arguments for a quick test. Runs with fewer than 500 repetitions 
 
 ## Simulation 6
 
-Simulation 6 was added for the PNAS Nexus revision. It asks whether a persistent context that is not measured can create false lagged links between symptoms. It also asks whether adjusting for earlier symptom levels or for person means removes them. It uses a lagged version of the fast layer, in which all symptoms are updated together from the previous occasion. This is a methodological experiment and not a simulation of the paper's own fast layer. The design is in `R/revision_2026/sim6_design.txt`. It was written before the first run.
+Simulation 6 was added for the PNAS Nexus revision. It asks whether a persistent context that is not measured can create false lagged links between symptoms. It also asks whether adjusting for earlier symptom levels or for stable differences between people (person-specific intercepts) removes them. It uses a lagged version of the fast layer, in which all symptoms are updated together from the previous occasion. This is a methodological experiment and not a simulation of the paper's own fast layer. The design is in `R/revision_2026/sim6_design.txt`. It was written before the first run.
 
 The final runs use 200 replicates per condition, once with no true own lag (`res/revision_2026/sim6`) and once with an own lag of 1 (`res/revision_2026/sim6_phi1`). The pilot with 20 replicates is kept in `res/revision_2026/sim6_pilot`. It was only used to set the size of the final run.
 
@@ -91,7 +91,7 @@ Rscript R/revision_2026/figures/fig_helius_mechanisms.R
 Rscript R/revision_2026/figures/fig_helius_discriminating.R
 ```
 
-Without access, set `SLOWFAST_DATA_MODE=synthetic`. This runs the pipeline on artificial data built from the aggregate inputs. It only checks that the code runs. It does not reproduce the HELIUS results.
+Without access, set `SLOWFAST_DATA_MODE=synthetic`. This runs the pipeline on artificial data built from the aggregate inputs. It only checks that the code runs. It does not reproduce the HELIUS results. The two HELIUS figure scripts read the cached results in `res/`, so they show the real aggregate results in either mode.
 
 The HELIUS data are cross-sectional. The empirical models describe how symptoms co-occur across people. They do not estimate recovery over time or feedback from symptoms to context.
 

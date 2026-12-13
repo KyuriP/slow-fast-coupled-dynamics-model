@@ -80,28 +80,22 @@ Seeds
 Seed for condition c and replicate r is 6000 * c + r.
 
 Amendments
-12 December 2026. A one-replicate smoke test found a labelling bug. The
-estimator name was overwritten by the coefficient column. It was fixed before
-the pilot. The model, conditions and estimators did not change.
+12 December 2026: Fixed an estimator labelling error found during initial
+testing, before the pilot.
 
-12 December 2026. The pilot ran 20 replicates per condition with phi = 0.
-All fits converged. E3 dropped at most 13 of 200 persons for a node.
-With about 1,000 zero-edge estimates per cell, the Monte Carlo SE of coverage
-is below 0.01. The final run uses 200 replicates per condition, for phi = 0
-and for phi = 1. Sample size, T and the conditions are unchanged.
+12 December 2026: Pilot with 20 replicates per condition (phi = 0). All fits
+converged and E3 dropped at most 13 of 200 persons for a node. The Monte Carlo
+SE of coverage was below 0.01, so the final run uses 200 replicates per
+condition, for phi = 0 and phi = 1.
 
-12 December 2026. Burn-in check, validation/check_sim6_burnin.R. With context
-fixed at -0.6, 0 or 0.6, the lagged symptom process has a second eigenvalue
-of at most 0.19 for phi = 0 and 0.41 for phi = 1. After the 50-step burn-in
-the worst-case total variation from equilibrium is below 1e-14. Context starts
-from its stationary distribution. Nothing in the design changed.
+12 December 2026: Burn-in check (validation/check_sim6_burnin.R). With context
+fixed at -0.6, 0 or 0.6, the second eigenvalue of the lagged process is at
+most 0.19 for phi = 0 and 0.41 for phi = 1, so a burn-in of 50 is enough.
 
-12 December 2026. Two checks were added after the final runs. The burn-in
-check now also gives a bound that holds for any context path. With two copies
-of the process that share the context path and the random draws, the expected
-number of disagreeing symptoms shrinks by at least lambda = max column sum of
-|B| / 4 per occasion. lambda is 0.3125 for phi = 0 and 0.5625 for phi = 1, so
-after 50 occasions the distance from equilibrium is at most 5.0e-25 and 2.9e-12.
-The summary tables were recomputed from the saved estimates with rates taken
-per replicate, so that Monte Carlo SEs use the replicate as the unit
-(08b_summarise_sim6.R). The simulations were not rerun and no estimate changed.
+12 December 2026: Added a check that the starting symptom states are
+forgotten for any context path. The expected number of disagreeing symptoms
+between two coupled copies shrinks by lambda = max column sum of |B| / 4 per
+occasion (0.3125 for phi = 0, 0.5625 for phi = 1), so after 50 occasions two
+runs with different starting states differ by at most 5.0e-25 and 2.9e-12. Summary tables recomputed from the saved estimates with
+rates per replicate, so Monte Carlo SEs use the replicate as the unit
+(08b_summarise_sim6.R). The simulations were not rerun.

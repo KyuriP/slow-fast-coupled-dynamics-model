@@ -2,7 +2,8 @@
 # computed exactly over all 512 states at fixed context values. The second
 # eigenvalue gives the speed of mixing. The worst-case total variation after
 # 50 steps is the distance from equilibrium at the end of the burn-in.
-# The last part gives a bound that holds for any context path.
+# The last part shows that the starting symptom states are forgotten for any
+# context path.
 # Run from the repository root: Rscript validation/check_sim6_burnin.R
 
 source("R/revision_2026/00_parameters_uncentered01.R")
@@ -28,8 +29,9 @@ for (phi in c(0, 1)) for (P in c(-0.6, 0, 0.6)) {
 # most 1/4 per unit, so a symptom disagrees at the next occasion with
 # probability at most sum_k |B_jk| / 4 over the symptoms k that disagree now.
 # The expected number of disagreeing symptoms shrinks by at least
-# lambda = max_k sum_j |B_jk| / 4 per occasion, so after 50 occasions the
-# total variation from equilibrium is at most N * lambda^50 from any start.
+# lambda = max_k sum_j |B_jk| / 4 per occasion. After 50 occasions, two runs
+# with the same context path but different starting states differ in
+# distribution by at most N * lambda^50.
 for (phi in c(0, 1)) {
   B <- omega; diag(B) <- phi
   lambda <- max(colSums(abs(B))) / 4
