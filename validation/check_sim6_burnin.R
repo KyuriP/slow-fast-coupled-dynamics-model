@@ -28,10 +28,10 @@ for (phi in c(0, 1)) for (P in c(-0.6, 0, 0.6)) {
 # cancels from the difference in linear predictors, and plogis changes by at
 # most 1/4 per unit, so a symptom disagrees at the next occasion with
 # probability at most sum_k |B_jk| / 4 over the symptoms k that disagree now.
-# The expected number of disagreeing symptoms shrinks by at least
-# lambda = max_k sum_j |B_jk| / 4 per occasion. After 50 occasions, two runs
-# with the same context path but different starting states differ in
-# distribution by at most N * lambda^50.
+# At each occasion, the expected number of disagreeing symptoms is at most
+# lambda = max_k sum_j |B_jk| / 4 times its previous value. After 50
+# occasions, two runs with the same context path but different starting
+# states differ in distribution by at most N * lambda^50.
 for (phi in c(0, 1)) {
   B <- omega; diag(B) <- phi
   lambda <- max(colSums(abs(B))) / 4
